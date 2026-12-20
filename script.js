@@ -1,0 +1,5 @@
+const labels=['Pampangan','Cengal','Tulung Selapan','Sungai Menang','Pangkalan Lampam'];
+const values=[655,601,461,254,221];
+const canvas=document.getElementById('hotspotChart');
+if(canvas && window.Chart){new Chart(canvas,{type:'bar',data:{labels,datasets:[{label:'Jumlah hotspot',data:values,backgroundColor:['#087653','#168b60','#37a777','#74bd92','#a4d2b2'],borderRadius:7,maxBarThickness:58}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y} hotspot`}}},scales:{y:{beginAtZero:true,grid:{color:'#e7eee8'},ticks:{stepSize:100}},x:{grid:{display:false},ticks:{maxRotation:0,minRotation:0,font:{size:10}}}}}})}
+if(window.L){const map=L.map('map').setView([-3.2,105.3],8);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);L.marker([-3.2,105.3]).addTo(map).bindPopup('<b>Konteks wilayah Kabupaten Ogan Komering Ilir</b><br>Penanda orientasi perkiraan; bukan batas administrasi resmi.').openPopup();}
