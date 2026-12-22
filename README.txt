@@ -1,11 +1,36 @@
 KLHS EcoPortal – OKI Green Future
+Revisi teknis: pemuatan peta, daftar kecamatan, validasi GeoJSON, dan identitas pembuat.
 
-Cara menjalankan:
-1. Ekstrak folder ini.
-2. Buka index.html melalui browser atau gunakan Live Server di VS Code.
-3. Koneksi internet diperlukan untuk memuat Leaflet, Chart.js, Google Fonts, dan peta dasar OpenStreetMap.
+PERUBAHAN
+- Desain, profil wilayah, hotspot, jasa ekosistem, tekanan, dan rekomendasi dipertahankan.
+- Tulisan “Dibuat oleh Sri Aprilia” diletakkan di bagian paling atas.
+- Sumber ubin peta utama memakai CARTO Positron tanpa API key; OpenStreetMap tersedia sebagai pilihan lapisan cadangan.
+- Tidak lagi memakai titik kantor camat sebagai pengganti poligon kecamatan.
+- GeoJSON yang dimuat harus berisi tepat 18 fitur Polygon/MultiPolygon dan nama kecamatan yang sesuai.
+- Paket belum menyertakan file poligon karena data batas yang dapat diverifikasi dan didistribusikan ulang tidak tersedia pada ZIP sumber.
 
-Catatan:
-- Ini adalah prototipe portal akademik, bukan situs resmi Pemerintah Kabupaten OKI.
-- Peta hanya menampilkan peta dasar dan penanda orientasi perkiraan. Batas administrasi tidak dibuat-buat; tambahkan GeoJSON/SHP resmi setelah diverifikasi.
-- Angka hotspot dan luas risiko mengikuti data yang diberikan dalam brief dan perlu dicocokkan dengan dokumen sumber sebelum publikasi.
+CARA MENJALANKAN
+1. Ekstrak ZIP ini ke satu folder.
+2. Buka index.html dengan browser, atau gunakan VS Code + Live Server.
+3. Koneksi internet diperlukan untuk pustaka Leaflet, Chart.js, dan peta dasar. Peta tidak memerlukan API key berbayar.
+
+CARA MEMASANG BATAS KECAMATAN
+1. Dapatkan GeoJSON resmi/terverifikasi yang mencakup 18 kecamatan Kabupaten OKI.
+2. Pastikan sumber, tahun, lisensi, dan atribut nama kecamatan terdokumentasi. Jangan gunakan titik kantor camat sebagai poligon.
+3. Cara otomatis: simpan sebagai data/oki_kecamatan.geojson, lalu unggah bersama file website ke GitHub.
+4. Cara manual: buka website, tekan “Muat GeoJSON batas kecamatan”, lalu pilih file GeoJSON.
+5. Peta akan menolak file yang bukan FeatureCollection berisi tepat 18 Polygon/MultiPolygon atau nama wilayahnya tidak cocok.
+
+CATATAN DATA SPASIAL
+Batas wilayah administrasi untuk visualisasi tidak otomatis menjadi batas hukum. Referensi repo cahyadsn menyebut data disusun mengikuti Kepmendagri No. 300.2.2-2430 Tahun 2025, tetapi geometrinya disederhanakan dan catatan repo masih menyebut perlunya verifikasi/validasi kode. Periksa ketentuan lisensi dan sumber asli sebelum memasukkan file ke portal. API Indonesia menyebut geometri visualisasinya ilustratif dan bukan batas resmi untuk keperluan hukum.
+
+LANGKAH MEMPERBARUI GITHUB (UNTUK PEMULA)
+1. Buka https://github.com/saprilia0707/klhs-ecoportal-oki
+2. Klik tombol “Add file” lalu “Upload files”.
+3. Ekstrak ZIP di komputer. Buka folder hasil ekstrak.
+4. Seret semua isi folder (index.html, style.css, script.js, README.txt, dan folder data) ke area unggah GitHub. Jangan unggah folder ZIP sebagai satu file.
+5. Jika GitHub bertanya apakah file lama akan diganti, lanjutkan/replace. Pastikan struktur akhirnya: index.html, style.css, script.js, README.txt, data/README_GEOJSON.txt.
+6. Di bagian bawah halaman, isi pesan misalnya “Perbaikan peta KLHS EcoPortal”, lalu klik “Commit changes”.
+7. Tunggu sekitar 1–5 menit, lalu buka https://saprilia0707.github.io/klhs-ecoportal-oki/ dan tekan Ctrl+F5 untuk memuat versi terbaru.
+
+Jika sudah memperoleh GeoJSON batas kecamatan, unggah juga file itu ke folder data dengan nama persis oki_kecamatan.geojson.
