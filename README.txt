@@ -34,3 +34,9 @@ LANGKAH MEMPERBARUI GITHUB (UNTUK PEMULA)
 7. Tunggu sekitar 1–5 menit, lalu buka https://saprilia0707.github.io/klhs-ecoportal-oki/ dan tekan Ctrl+F5 untuk memuat versi terbaru.
 
 Jika sudah memperoleh GeoJSON batas kecamatan, unggah juga file itu ke folder data dengan nama persis oki_kecamatan.geojson.
+
+
+PEMBARUAN PERBAIKAN PETA (v2)
+- OpenStreetMap sekarang menjadi peta dasar utama. Tidak memerlukan API key.
+- CARTO dihapus dari pilihan peta karena pada situs terpasang menampilkan 'API KEY REQUIRED'.
+- Batas poligon 18 kecamatan belum disertakan karena GeoJSON terverifikasi belum tersedia. Jangan menganggap peta dasar sebagai batas kecamatan.

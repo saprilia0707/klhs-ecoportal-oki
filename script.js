@@ -63,15 +63,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Titik tengah hanya untuk posisi awal tampilan peta, bukan titik kantor camat atau batas wilayah.
   const map = L.map(mapEl, { center: [-3.38, 105.35], zoom: 8, zoomControl: true, preferCanvas: true });
   const baseLayers = {};
-  const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 20,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  });
+  // OpenStreetMap dipilih sebagai peta dasar utama agar tidak bergantung pada
+  // layanan CARTO yang pada deployment ini menampilkan 'API KEY REQUIRED'.
   const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   });
-  carto.addTo(map);
-  baseLayers['CARTO Positron'] = carto;
+  osm.addTo(map);
   baseLayers['OpenStreetMap'] = osm;
   L.control.layers(baseLayers, null, { collapsed: true }).addTo(map);
 
